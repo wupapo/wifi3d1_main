@@ -797,9 +797,10 @@ class WebVisualizer:
             })
         
         self.activity_log = activity_log
-        
-        # Bug 6: Write data.json atomically via temp file to prevent mid-write corruption
-        tmp_path  = os.path.join(self.visualization_path, 'data.json.tmp')
+        # Bug 6: Write data.json atomically via unique temp file to prevent mid-write corruption
+        import uuid
+        tmp_name = f'data_{uuid.uuid4().hex[:8]}.json.tmp'
+        tmp_path  = os.path.join(self.visualization_path, tmp_name)
         final_path = os.path.join(self.visualization_path, 'data.json')
         with open(tmp_path, 'w') as f:
             # Convert to JSON-serializable format with custom encoder for NumPy arrays
